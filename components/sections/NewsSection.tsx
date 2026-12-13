@@ -93,28 +93,8 @@ export function NewsSection() {
             ))}
           </div>
 
-          {/* YouTube + LinkedIn Embeds */}
+          {/* LinkedIn Embed */}
           <div className="min-w-0 lg:col-span-6 space-y-6">
-            <div
-              className="relative w-full overflow-hidden rounded-[22px] sm:rounded-[26px] border border-[var(--border)] bg-[#242427] shadow-sm"
-              style={{ aspectRatio: "16 / 9" }}
-            >
-              <iframe
-                src="https://www.youtube.com/embed/l2bp8BryaZE?si=SzCrJBshkDLbcDzg"
-                title="VGNet Lab Research Overview Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  border: 0,
-                }}
-              />
-            </div>
-
             <Card className="lumora-card overflow-hidden border border-[var(--border)] bg-[var(--card-bg)] p-6 shadow-none">
               <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
                 <div className="flex items-center gap-3">

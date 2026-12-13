@@ -153,8 +153,8 @@ const LOGO_LINK =
 const MARK =
   'grid h-[var(--pn-mark)] w-[var(--pn-mark)] place-items-center [&_img]:block [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:block [&_svg]:h-full [&_svg]:w-full';
 const BAR =
-  'relative z-[1] box-border flex h-[var(--pn-h)] min-w-0 items-center rounded-full p-[var(--pn-pad)] group-data-[layout=joined]/nav:h-[var(--pn-inner)] group-data-[layout=joined]/nav:p-0';
-const TRACK = 'relative h-full';
+  'relative z-[1] box-border flex h-[var(--pn-h)] max-w-full min-w-0 items-center overflow-x-auto rounded-full p-[var(--pn-pad)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden group-data-[layout=joined]/nav:h-[var(--pn-inner)] group-data-[layout=joined]/nav:p-0';
+const TRACK = 'relative h-full w-max shrink-0';
 const LIST = 'm-0 flex h-full list-none items-stretch gap-[var(--pn-item-gap,2px)] p-0';
 const SLOT = 'group/slot flex';
 const ITEM =

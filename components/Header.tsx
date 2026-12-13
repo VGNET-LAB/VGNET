@@ -28,16 +28,16 @@ export function Header() {
               logoHref="/"
               items={navItems}
               linkComponent={Link}
-              theme={resolvedTheme === "dark" ? "dark" : "light"}
+              theme={resolvedTheme === "light" ? "light" : "dark"}
               itemStyle="pill"
               hoverEffect="fill"
               indicator="dot"
               layout="split"
               surface="glass"
-              size="md"
+              size="sm"
               bounce={0.3}
               stretch={0.5}
-              collapse="auto"
+              collapse="never"
               intro
             />
           </div>

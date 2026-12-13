@@ -31,7 +31,7 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col pt-24">
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
