@@ -1,0 +1,235 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@font-face {
+  font-family: "Cal Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/cal-sans@latest/latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Matter";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Matter Regular"), local("Matter-Regular");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 500;
+  src: local("Satoshi Medium"), local("Satoshi-Medium");
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-display: "Cal Sans", "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-matter: "Matter", "Inter", sans-serif;
+  --font-satoshi: "Satoshi", "Inter", sans-serif;
+  --color-card: var(--card-bg);
+  --color-card-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-strong);
+}
+
+:root {
+  --background: #f7f7f5;
+  --foreground: #1c1c1e;
+  --card-bg: #ffffff;
+  --surface: #efefec;
+  --muted: #e6e6e2;
+  --muted-strong: #6b6b70;
+  --border: #e2e2de;
+  --accent: #1c1c1e;
+  --accent-hover: #36363a;
+  --accent-foreground: #ffffff;
+  --charcoal: #242427;
+  --charcoal-border: rgba(255, 255, 255, 0.12);
+  --charcoal-muted: #a1a1a8;
+  --hero-bg: #242427;
+  --hero-copy: #f7f7f5;
+  --hero-muted: #b4b4ba;
+  --hero-grid: rgba(255, 255, 255, 0.08);
+  --contrast-bg: #242427;
+  --contrast-copy: #f7f7f5;
+  --logo-filter: none;
+  --dot-from: rgba(28, 28, 30, 0.14);
+  --dot-to: rgba(107, 107, 112, 0.08);
+  --dot-glow: rgba(28, 28, 30, 0.16);
+  --card: #ffffff;
+  --popover: #ffffff;
+  --popover-foreground: #1c1c1e;
+  --primary: #1c1c1e;
+  --primary-foreground: #ffffff;
+  --secondary: #efefec;
+  --secondary-foreground: #1c1c1e;
+  --muted-foreground: #6b6b70;
+  --destructive: oklch(0.577 0.245 27.325);
+  --input: #e2e2de;
+  --ring: #1c1c1e;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #111113;
+  --foreground: #f4f4f2;
+  --card-bg: #1a1a1d;
+  --surface: #1e1e22;
+  --muted: #26262b;
+  --muted-strong: #a1a1a8;
+  --border: #2c2c31;
+  --accent: #f4f4f2;
+  --accent-hover: #dcdcd8;
+  --accent-foreground: #111113;
+  --charcoal: #1c1c1f;
+  --charcoal-border: rgba(255, 255, 255, 0.12);
+  --charcoal-muted: #9e9ea6;
+  --hero-bg: #18181b;
+  --hero-copy: #f4f4f2;
+  --hero-muted: #a1a1a8;
+  --hero-grid: rgba(255, 255, 255, 0.07);
+  --contrast-bg: #18181b;
+  --contrast-copy: #f4f4f2;
+  --logo-filter: brightness(0) invert(1);
+  --dot-from: rgba(255, 255, 255, 0.14);
+  --dot-to: rgba(161, 161, 168, 0.08);
+  --dot-glow: rgba(255, 255, 255, 0.14);
+  --card: #1a1a1d;
+  --popover: #1a1a1d;
+  --popover-foreground: #f4f4f2;
+  --primary: #f4f4f2;
+  --primary-foreground: #111113;
+  --secondary: #26262b;
+  --secondary-foreground: #f4f4f2;
+  --muted-foreground: #a1a1a8;
+  --input: #2c2c31;
+  --ring: #f4f4f2;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-matter);
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-cal-sans {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.font-satoshi {
+  font-family: var(--font-satoshi);
+}
+
+.font-matter {
+  font-family: var(--font-matter);
+}
+
+/* Floating pill nav glass */
+.pill-glass {
+  background: color-mix(in srgb, var(--card-bg) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--border);
+}
+
+.glass {
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Loader spinner for Spline */
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 2.5px solid rgba(255, 255, 255, 0.16);
+  border-bottom-color: #ffffff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.eyebrow {
+  color: var(--muted-strong);
+  font-family: var(--font-satoshi);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lumora-card {
+  border-radius: 26px;
+}
+
+.pub-card {
+  transition: all 0.25s ease;
+}
+
+.team-card {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+.team-card:hover {
+  transform: translateY(-4px);
+}
+
+.tab-active {
+  color: var(--foreground);
+  border-bottom: 2px solid var(--foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
