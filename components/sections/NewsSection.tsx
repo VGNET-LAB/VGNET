@@ -1,8 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import SplitText from "@/components/ui/SplitText";
+
+const NexbotRobot = dynamic(() => import("@/components/NexbotRobot"), { ssr: false });
 
 const updates = [
   {
@@ -96,7 +99,7 @@ export function NewsSection() {
           {/* LinkedIn Embed */}
           <div className="min-w-0 lg:col-span-6 space-y-6">
             <Card className="lumora-card overflow-hidden border border-[var(--border)] bg-[var(--card-bg)] p-6 shadow-none">
-              <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A66C2] text-white">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
@@ -125,6 +128,8 @@ export function NewsSection() {
                 Follow our ongoing research milestones, paper acceptances, patent filings, and hardware demonstrations directly on our official LinkedIn page.
               </p>
             </Card>
+
+            <NexbotRobot />
           </div>
         </div>
       </div>

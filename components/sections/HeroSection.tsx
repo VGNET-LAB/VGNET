@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
-import SplitText from "@/components/ui/SplitText";
 import DriftWall from "@/components/DriftWall";
 
 const Particles = dynamic(() => import("@/components/ui/particles"), { ssr: false });
@@ -49,19 +48,9 @@ export function HeroSection() {
         {/* Top Wordmark + Intro Row */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between pb-8">
           <div className="flex items-start">
-            <SplitText
-              text="VGNet Lab"
-              tag="h1"
-              className="font-cal-sans text-[2.75rem] sm:text-[5rem] lg:text-[7.5rem] xl:text-[8.5rem] leading-[0.92] tracking-[-0.045em] text-[var(--foreground)]"
-              effect="rise"
-              splitType="chars"
-              delay={45}
-              duration={1.1}
-              staggerFrom="start"
-              trigger="load"
-              hoverEffect="lift"
-              textAlign="left"
-            />
+            <h1 className="font-cal-sans text-[2.75rem] sm:text-[5rem] lg:text-[7.5rem] xl:text-[8.5rem] leading-[0.92] tracking-[-0.045em] text-[var(--foreground)]">
+              VGNet Lab
+            </h1>
             <span className="ml-1.5 mt-2 text-xl sm:text-3xl font-medium text-[var(--foreground)]/80">
               &reg;
             </span>

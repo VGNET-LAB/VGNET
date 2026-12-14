@@ -19,7 +19,7 @@ type PeopleTab = "pi" | "phd" | "bsms" | "interns" | "alumni";
 
 const interns: Member[] = [
   {
-    name: "Shrijita Bhattacharya",
+    name: "Srijita Bhattacharya",
     role: "Research Intern",
     topic: "Decentralized AI, Edge Intelligence, and Distributed Systems",
   },

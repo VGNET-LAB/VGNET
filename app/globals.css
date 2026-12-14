@@ -10,12 +10,14 @@
   font-weight: 600;
   src: url(https://cdn.jsdelivr.net/fontsource/fonts/cal-sans@latest/latin-400-normal.woff2) format("woff2");
 }
+
 @font-face {
   font-family: "Matter";
   font-style: normal;
   font-weight: 400;
   src: local("Matter Regular"), local("Matter-Regular");
 }
+
 @font-face {
   font-family: "Satoshi";
   font-style: normal;
@@ -32,43 +34,56 @@
   --color-card: var(--card-bg);
   --color-card-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-strong);
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
 }
 
 :root {
-  --background: #f7f7f5;
-  --foreground: #1c1c1e;
+  --background: #f7f5ee;
+  --foreground: #10233d;
   --card-bg: #ffffff;
-  --surface: #efefec;
-  --muted: #e6e6e2;
-  --muted-strong: #6b6b70;
-  --border: #e2e2de;
-  --accent: #1c1c1e;
-  --accent-hover: #36363a;
+  --surface: #eef2f8;
+  --muted: #e2e8f4;
+  --muted-strong: #475569;
+  --border: #d6deec;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
   --accent-foreground: #ffffff;
-  --charcoal: #242427;
-  --charcoal-border: rgba(255, 255, 255, 0.12);
-  --charcoal-muted: #a1a1a8;
-  --hero-bg: #242427;
-  --hero-copy: #f7f7f5;
-  --hero-muted: #b4b4ba;
-  --hero-grid: rgba(255, 255, 255, 0.08);
-  --contrast-bg: #242427;
-  --contrast-copy: #f7f7f5;
+  --charcoal: #0f243e;
+  --charcoal-border: rgba(255, 255, 255, 0.14);
+  --charcoal-muted: #93c5fd;
+  --hero-bg: #0f243e;
+  --hero-copy: #f8fafc;
+  --hero-muted: #cbd5e1;
+  --hero-grid: rgba(147, 197, 253, 0.12);
+  --contrast-bg: #0f243e;
+  --contrast-copy: #f8fafc;
   --logo-filter: none;
-  --dot-from: rgba(28, 28, 30, 0.14);
-  --dot-to: rgba(107, 107, 112, 0.08);
-  --dot-glow: rgba(28, 28, 30, 0.16);
+  --dot-from: rgba(29, 78, 216, 0.16);
+  --dot-to: rgba(14, 165, 233, 0.12);
+  --dot-glow: rgba(29, 78, 216, 0.18);
   --card: #ffffff;
   --popover: #ffffff;
-  --popover-foreground: #1c1c1e;
-  --primary: #1c1c1e;
+  --popover-foreground: #10233d;
+  --primary: #1d4ed8;
   --primary-foreground: #ffffff;
-  --secondary: #efefec;
-  --secondary-foreground: #1c1c1e;
-  --muted-foreground: #6b6b70;
+  --secondary: #fef3c7;
+  --secondary-foreground: #10233d;
+  --muted-foreground: #475569;
   --destructive: oklch(0.577 0.245 27.325);
-  --input: #e2e2de;
-  --ring: #1c1c1e;
+  --input: #d6deec;
+  --ring: #1d4ed8;
   --radius: 0.75rem;
 }
 
@@ -170,9 +185,17 @@ h6,
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
+}
+
+html:not(.dark) body {
+  background-image:
+    radial-gradient(900px 520px at 8% -4%, rgba(219, 234, 254, 0.75), transparent 60%),
+    radial-gradient(760px 460px at 92% 12%, rgba(254, 243, 199, 0.65), transparent 58%);
+  background-attachment: fixed;
 }
 
 .eyebrow {
@@ -184,17 +207,51 @@ h6,
   text-transform: uppercase;
 }
 
+html:not(.dark) .eyebrow {
+  display: inline-block;
+  width: fit-content;
+  background: linear-gradient(135deg, #fef3c7 0%, #dbeafe 100%);
+  color: #1e3a8a;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid rgba(29, 78, 216, 0.18);
+}
+
 .lumora-card {
   border-radius: 26px;
+}
+
+html:not(.dark) .lumora-card {
+  border-color: rgba(29, 78, 216, 0.14);
+  box-shadow: 0 2px 6px rgba(15, 36, 62, 0.04), 0 14px 32px -16px rgba(29, 78, 216, 0.14);
+}
+
+html:not(.dark) .bg-\[\#242427\] {
+  background-color: #0f243e;
+}
+
+html:not(.dark) button.bg-\[\#242427\],
+html:not(.dark) a.bg-\[\#242427\],
+html:not(.dark) span.bg-\[\#242427\] {
+  background-color: #1d4ed8;
 }
 
 .pub-card {
   transition: all 0.25s ease;
 }
 
+/* Hide Spline watermark */
+a[href*="spline.design"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .team-card {
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
 }
+
 .team-card:hover {
   transform: translateY(-4px);
 }
@@ -229,6 +286,7 @@ h6,
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }

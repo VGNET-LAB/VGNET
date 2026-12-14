@@ -8,16 +8,16 @@ import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
 const governmentFunders: LogoItem[] = [
   { src: "/images/collaborators/dot.jpg", alt: "Department of Telecommunications", title: "DoT" },
   { src: "/images/iiser-logo.png", alt: "IISER Thiruvananthapuram", title: "IISER TVM" },
-  { src: "/images/collaborators/images.jpg", alt: "Indian Space Research Organisation", title: "ISRO" },
-  { src: "/images/collaborators/images%20(1).jpg", alt: "Department of Biotechnology", title: "DBT" },
-  { src: "/images/collaborators/f1.png", alt: "Ministry of Electronics & IT", title: "MeitY" },
-  { src: "/images/collaborators/prot-(2).png", alt: "National Research Foundation", title: "NRF" },
+  { src: "/images/collaborators/isro.png", alt: "Indian Space Research Organisation", title: "ISRO" },
+  { src: "/images/collaborators/dbt.jpg", alt: "Department of Biotechnology", title: "DBT" },
+  { src: "/images/collaborators/meity.jpg", alt: "Ministry of Electronics & IT", title: "MeitY" },
+  { src: "/images/collaborators/nrf.png", alt: "National Research Foundation", title: "NRF" },
 ];
 
 const industrialCollaborators: LogoItem[] = [
-  { src: "/images/collaborators/YNOS326121.png", alt: "YNOS / Webyfy", title: "Webyfy" },
-  { src: "/images/collaborators/Whats-App-Image-2026-01-27-at-10-32-33-PM.jpg", alt: "Sapid Blue", title: "Sapid Blue" },
-  { src: "/images/collaborators/f1.png", alt: "Phenix Labs", title: "Phenix Labs" },
+  { src: "/images/collaborators/webyfy.png", alt: "Webyfy", title: "Webyfy" },
+  { src: "/images/collaborators/sapidblue.jpg", alt: "SapidBlue", title: "SapidBlue" },
+  { src: "/images/collaborators/phenix%20labs.jpg", alt: "Phenix Labs", title: "Phenix Labs" },
 ];
 
 export function CollaboratorsSection() {

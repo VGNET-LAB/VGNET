@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
 import PillNav from "@/components/ui/PillNav";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -16,6 +17,8 @@ const navItems = [
 
 export function Header() {
   const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const navTheme = mounted && resolvedTheme === "light" ? "light" : "dark";
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full max-w-[100vw] pointer-events-none">
@@ -28,7 +31,7 @@ export function Header() {
               logoHref="/"
               items={navItems}
               linkComponent={Link}
-              theme={resolvedTheme === "light" ? "light" : "dark"}
+              theme={navTheme}
               itemStyle="pill"
               hoverEffect="fill"
               indicator="dot"

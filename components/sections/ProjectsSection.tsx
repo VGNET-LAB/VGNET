@@ -22,7 +22,7 @@ const featuredProjects: FeaturedProject[] = [
   {
     title: "RURAL-AgriFed",
     desc: "Autonomous agricultural rovers for precision irrigation management in rural fields using decentralized federated learning.",
-    funder: "DoT India · TCoE",
+    funder: "DBT",
     year: "2025",
     image: "/images/lab/rural-agrifed-rover.jpg",
     tags: ["Autonomous Rover", "Federated Learning", "Edge AI"],

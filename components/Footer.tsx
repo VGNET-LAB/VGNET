@@ -3,6 +3,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ArrowUp, Code2, GraduationCap, Globe, Mail } from "lucide-react";
+import MaskedHeading from "@/components/ui/MaskedHeading";
 
 const Topography = dynamic(() => import("@/components/ui/Topography"), { ssr: false });
 
@@ -50,11 +51,35 @@ export function Footer() {
           <div className="relative z-10">
           {/* Top Giant Wordmark Row */}
           <div className="flex flex-col gap-4 sm:gap-6 sm:flex-row sm:items-start sm:justify-between border-b border-white/10 pb-6 sm:pb-10">
-            <div className="flex items-start">
-              <span className="font-cal-sans text-[2.2rem] sm:text-7xl lg:text-[6.2rem] leading-[0.9] tracking-[-0.04em] text-white">
-                VGNet Lab
-              </span>
-              <span className="ml-1.5 mt-1 text-xl sm:text-2xl font-medium text-white/80">&reg;</span>
+            <div className="flex-1 min-w-0 overflow-hidden">
+              <MaskedHeading
+                text="VGNet Lab®"
+                tag="h2"
+                mediaType="video"
+                src="/videos/mask-video.mp4"
+                fillScale={1.25}
+                parallax={26}
+                reveal="scale"
+                trigger="view"
+                spotlight={false}
+                spotlightRadius={180}
+                outline
+                outlineColor="rgba(255,255,255,0.4)"
+                outlineWidth={1}
+                duration={1.1}
+                stagger={0.09}
+                drift={18}
+                hoverZoom={0}
+                align="left"
+                brightness={1.15}
+                saturation={1.2}
+                grayscale={false}
+                weight={700}
+                tracking={-0.04}
+                lineHeight={0.96}
+                textScale={0.12}
+                className="font-cal-sans text-white"
+              />
             </div>
 
             <div className="flex flex-col items-start sm:items-end gap-2 font-satoshi text-xs text-white/70">
